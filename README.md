@@ -71,7 +71,8 @@ CI additionally runs `cargo fmt`, `clippy -D warnings`, and the real registry va
 
 Run the **Release** workflow from the Actions tab on `main` (one sniffer, or `all`). For every sniffer
 whose `<name>-v<version>` release does not exist yet it builds the module, signs it when the
-`SIGNING_KEY` secret is set, creates the release, and commits the
+`SIGNING_KEY` secret of the `release` environment is set, checks the signature against the key in
+`.github/signing-key.pub` (the one wayhouse pins), creates the release, and commits the
 refreshed `index.json` to `main`. Published versions are immutable: existing releases are never
 touched, and the index generator refuses a changed sha256 for a version it already lists. To ship a
 change, bump `version` in both the sniffer's `Cargo.toml` and `manifest.toml`. If a run dies after a release is created but before its `.sig` is attached, delete that release and its tag and run again (a rerun treats an existing release as published).
