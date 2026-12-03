@@ -56,13 +56,11 @@ jobs:
       - name: The release signing path works (throwaway key)
         run: |
           set -euo pipefail
-          sudo apt-get update && sudo apt-get install -y minisign
           d=$(mktemp -d)
-          minisign -G -W -p "$d/k.pub" -s "$d/k.key" >/dev/null
+          wayhouse-registry-gen keygen --secret-out "$d/k.key" --public-out "$d/k.pub"
           claim=$(python3 scripts/claim.py sniffers/a2s/manifest.toml dist/a2s/a2s.wasm)
-          minisign -S -s "$d/k.key" -t "$claim" -m dist/a2s/a2s.wasm -x "$d/a2s.wasm.minisig" >/dev/null
-          minisign -V -p "$d/k.pub" -m dist/a2s/a2s.wasm -x "$d/a2s.wasm.minisig" | tee "$d/v.txt"
-          grep -qF "$claim" "$d/v.txt"
+          wayhouse-registry-gen sign --key-file "$d/k.key" --claim "$claim" --in dist/a2s/a2s.wasm --out "$d/a2s.wasm.sig"
+          wayhouse-registry-gen verify-sig --key "$(cat "$d/k.pub")" --claim "$claim" --in dist/a2s/a2s.wasm --sig "$d/a2s.wasm.sig"
       - name: Sizes
         run: |
           {

@@ -30,7 +30,7 @@ the "Handshake-only sniffers" note in the wayhouse configuration guide (`docs/05
 
 - **From the admin UI.** The wayhouse UI lists this registry (its `index.json` on `main`) on the Sniffers
   page and installs a chosen version on every proxy: it downloads the module, checks size and sha256
-  from the index (and the minisign signature when one is published), validates it, and only then
+  from the index (and the ML-DSA signature when one is published), validates it, and only then
   uploads it. Registries other than this one are installed from at your own risk.
 - **By hand.** Download `<name>.wasm` from a [release](https://github.com/wayhouse-proxy/sniffers/releases)
   and upload it through the admin API or UI, or drop it into `settings.sniffers.dir`.
@@ -65,16 +65,16 @@ python3 scripts/stage.py                                            # manifest c
 ```
 
 CI additionally runs `cargo fmt`, `clippy -D warnings`, and the real registry validator
-(`wayhouse-registry-gen`, built from the same wayhouse commit as the ABI crate) over the staged modules.
+(`wayhouse-registry-gen`, built from the wayhouse commit in `.github/registry-gen-rev`, not necessarily the ABI crate's) over the staged modules.
 
 ## Releasing
 
 Run the **Release** workflow from the Actions tab on `main` (one sniffer, or `all`). For every sniffer
 whose `<name>-v<version>` release does not exist yet it builds the module, signs it when the
-`MINISIGN_SECRET_KEY` / `MINISIGN_PASSWORD` secrets are set, creates the release, and commits the
+`SIGNING_KEY` secret is set, creates the release, and commits the
 refreshed `index.json` to `main`. Published versions are immutable: existing releases are never
 touched, and the index generator refuses a changed sha256 for a version it already lists. To ship a
-change, bump `version` in both the sniffer's `Cargo.toml` and `manifest.toml`. If a run dies after a release is created but before its `.minisig` is attached, delete that release and its tag and run again (a rerun treats an existing release as published).
+change, bump `version` in both the sniffer's `Cargo.toml` and `manifest.toml`. If a run dies after a release is created but before its `.sig` is attached, delete that release and its tag and run again (a rerun treats an existing release as published).
 
 ## Contributing
 

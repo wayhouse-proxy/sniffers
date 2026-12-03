@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Print the minisign trusted comment wayhouse requires on a sniffer signature.
+"""Print the claim wayhouse requires in a sniffer signature.
 
 `claim.py <manifest.toml> <name>.wasm` prints `wayhouse-v1 sniffer <name> <version> <abi> <sha256>`:
 the signature names the artifact it covers, so it cannot be replayed under another name or
-version (wayhouse#594). Pass the result to `minisign -S -t`.
+version (wayhouse#594). Pass the result to `wayhouse-registry-gen sign --claim`.
 """
 import hashlib
 import pathlib

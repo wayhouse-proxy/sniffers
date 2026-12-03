@@ -1,17 +1,18 @@
 name: registry-gen
 description: >
-  Build wayhouse-registry-gen from the wayhouse revision pinned in Cargo.toml (the same
-  revision the sniffers' ABI crate comes from) and put it on PATH. Built from a checkout
-  with `--path`: `cargo install --git` refuses the wayhouse repository because it holds a
-  nested workspace.
+  Build wayhouse-registry-gen from the wayhouse revision in `.github/registry-gen-rev` and put
+  it on PATH (it signs, and checks the index with the client's own validator). This is not the
+  revision of `wayhouse-sniffer-abi` in Cargo.toml, which pins the sniffer ABI and stays put.
+  Built from a checkout with `--path`: `cargo install --git` refuses the wayhouse repository
+  because it holds a nested workspace.
 runs:
   using: composite
   steps:
     - id: rev
       shell: bash
       run: |
-        rev=$(sed -n 's/^wayhouse-sniffer-abi = .*rev = "\([0-9a-f]\{40\}\)".*/\1/p' Cargo.toml)
-        [ -n "$rev" ] || { echo "no 40-hex rev found for wayhouse-sniffer-abi in Cargo.toml" >&2; exit 1; }
+        rev=$(tr -d '[:space:]' < .github/registry-gen-rev)
+        [[ "$rev" =~ ^[0-9a-f]{40}$ ]] || { echo ".github/registry-gen-rev must hold a 40-hex wayhouse revision" >&2; exit 1; }
         echo "rev=$rev" >> "$GITHUB_OUTPUT"
     - id: cache
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
