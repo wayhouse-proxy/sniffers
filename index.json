@@ -16,11 +16,24 @@
         "query",
         "steam"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/a2s-v0.1.3/a2s.wasm",
+          "sha256": "9f1db02497ea7aa26cf42143762d3c3b2894bb87ed981927e87db74357bfd894",
+          "size": 17454,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/a2s-v0.1.3/a2s.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -73,11 +86,24 @@
         "java-edition",
         "virtual-host"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/minecraft-v0.1.3/minecraft.wasm",
+          "sha256": "dabb42882c884a17df75ab9094a5e51a91bef2252a4e8adb9fde48bd8cc01ea5",
+          "size": 22263,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/minecraft-v0.1.3/minecraft.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -128,11 +154,24 @@
       "tags": [
         "openvpn"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/openvpn-v0.1.3/openvpn.wasm",
+          "sha256": "a53535ec32792631f4b924378cb6402b823ce3407665d6738e18124534c48331",
+          "size": 17576,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/openvpn-v0.1.3/openvpn.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -185,11 +224,24 @@
         "http3",
         "sni"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/quic-v0.1.3/quic.wasm",
+          "sha256": "8d1ef951acb427441354744012ad04459650712dc771755bdd37caaee4139e94",
+          "size": 56182,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/quic-v0.1.3/quic.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -242,11 +294,24 @@
         "bedrock",
         "minecraft"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/raknet-v0.1.3/raknet.wasm",
+          "sha256": "3feafab8468ae7566664c0ca519fb9e75dc1dd2dd87f8f6b05a6774ebdc3d4b1",
+          "size": 17581,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/raknet-v0.1.3/raknet.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -298,11 +363,25 @@
         "regex",
         "generic"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/regex_firstbytes-v0.1.3/regex_firstbytes.wasm",
+          "sha256": "e48842c546817e85b7782899891eb27eaa4f3c51ba8ee500ff8e8bdc8e3fdde1",
+          "size": 24407,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/regex_firstbytes-v0.1.3/regex_firstbytes.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          },
+          "config": "[key:NAME|] pattern { | pattern }, where pattern is [@OFFSET ](hex:HEX | ascii:TEXT). A datagram is recognised when any pattern's bytes are a prefix of first[offset..]; the hint key is NAME (default firstbytes). Empty config matches nothing. Example: key:a2s|@0 hex:ffffffff"
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -356,11 +435,24 @@
       "tags": [
         "teamspeak"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/teamspeak3-v0.1.3/teamspeak3.wasm",
+          "sha256": "2acb99b93410e6c1c1f115898d43f03f91c45395d05aae8e54a4d46f9d694b8c",
+          "size": 17439,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/teamspeak3-v0.1.3/teamspeak3.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
@@ -411,11 +503,24 @@
       "tags": [
         "wireguard"
       ],
-      "latest": "0.1.2",
+      "latest": "0.1.3",
       "abi": "0.1",
       "signed": true,
-      "updated": "2026-11-24",
+      "updated": "2026-12-03",
       "versions": [
+        {
+          "version": "0.1.3",
+          "abi": "0.1",
+          "min_proxy": "0.1.0",
+          "url": "https://github.com/wayhouse-proxy/sniffers/releases/download/wireguard-v0.1.3/wireguard.wasm",
+          "sha256": "c5c6653569880a03ef267be795318e66aac57007eb16caec2c1ac3620415a358",
+          "size": 17336,
+          "signature_url": "https://github.com/wayhouse-proxy/sniffers/releases/download/wireguard-v0.1.3/wireguard.wasm.sig",
+          "limits": {
+            "max_memory_bytes": 16777216,
+            "call_timeout_ms": 20
+          }
+        },
         {
           "version": "0.1.2",
           "abi": "0.1",
