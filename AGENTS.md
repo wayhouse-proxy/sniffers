@@ -16,7 +16,7 @@ scripts/stage.py          checks manifests against crates, stages built modules 
 scripts/stage_test.py     tests for stage.py
 index.json                the registry index; written by the release workflow, never by hand
 .github/workflows/        ci.yml (checks, ci-ok gate), release.yml (manual release)
-.github/actions/registry-gen/  builds the registry tool from the pinned wayhouse rev
+.github/actions/registry-gen/  builds the registry tool (signs, validates) from the wayhouse rev in .github/registry-gen-rev
 ```
 
 `sniffers/a2s` is the smallest sniffer; copy it when adding one.
