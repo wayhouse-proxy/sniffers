@@ -267,7 +267,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 [[package]]
 name = "wayhouse-sniffer-abi"
 version = "0.3.0"
-source = "git+https://github.com/wayhouse-proxy/wayhouse?rev=5e842d0c4a46c0e571e6f755d57c95236955cd3d#5e842d0c4a46c0e571e6f755d57c95236955cd3d"
+source = "git+https://github.com/wayhouse-proxy/wayhouse?rev=25a31624d5416517008670dc2925335f5773d7c9#25a31624d5416517008670dc2925335f5773d7c9"
 
 [[package]]
 name = "wireguard"
