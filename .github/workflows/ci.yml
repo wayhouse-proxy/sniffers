@@ -36,6 +36,7 @@ jobs:
       - uses: ./.github/actions/registry-gen
       - run: python3 scripts/stage_test.py
       - run: python3 scripts/claim_test.py
+      - run: python3 scripts/check_signing_key_test.py
       - run: cargo fmt --all -- --check
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - name: Native unit tests
