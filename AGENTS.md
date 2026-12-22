@@ -48,5 +48,5 @@ python3 scripts/stage.py
 
 - Work on a branch, never directly on `main`.
 - PR titles are conventional commits (`feat(quic): ...`, `fix: ...`, `docs: ...`); the PR title becomes the squash commit message.
-- `main` is protected by a merge queue: once CI is green, queue with `gh pr merge <N> --squash --auto`. The required check is `ci-ok`.
+- `main` is protected by a merge queue: once CI is green (and, for code, a reviewer has approved), queue with `gh pr merge <N> --squash --auto`. The required check is `ci-ok`.
 - Docs-only PRs need no extra review once CI is green; code PRs get a human review.
