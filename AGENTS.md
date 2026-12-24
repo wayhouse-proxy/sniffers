@@ -34,6 +34,9 @@ cargo build --locked --release --target wasm32-unknown-unknown --workspace   # n
 python3 scripts/stage.py
 ```
 
+CI also runs `cargo audit --deny warnings` (on every PR and nightly): it fails on any RustSec advisory, unmaintained,
+unsound and yanked crates included. Bump the lockfile, or accept one in `.cargo/audit.toml` with a reason and a way out.
+
 ## Rules
 
 - **Never skip, disable or weaken a test or CI check** to get green. Fix the cause.
