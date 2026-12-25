@@ -30,8 +30,9 @@
 //!   appear; default `0`.
 //! - A datagram is recognised if **any** pattern's literal bytes are a prefix
 //!   of `first[offset..]`.
-//! - Up to [`MAX_PATTERNS`] patterns are considered; a malformed segment makes
-//!   the whole config match nothing (no panic, no partial behaviour).
+//! - Empty segments are skipped. Up to [`MAX_PATTERNS`] patterns are considered;
+//!   a malformed one makes the whole config match nothing (no panic, no partial
+//!   behaviour).
 //!
 //! Examples: `ascii:GET ` — HTTP-ish. `key:a2s|@0 hex:ffffffff` — Source-engine
 //! query magic, tagged `a2s`. `hex:1603|ascii:\x16\x03` — a TLS record start.
@@ -60,19 +61,11 @@ pub fn recognise<'a>(first: &[u8], config: &'a [u8]) -> Option<wayhouse_sniffer_
         segments.next(); // consume it
     }
 
+    // Every pattern is looked at, also after a match, so whether the config is well formed
+    // does not depend on the input.
     let mut matched = false;
-    for (i, seg) in segments.enumerate() {
-        if i >= MAX_PATTERNS || seg.is_empty() {
-            break;
-        }
-        match pattern_matches(first, seg) {
-            Some(true) => {
-                matched = true;
-                break;
-            }
-            Some(false) => {}
-            None => return None, // malformed pattern ⇒ config matches nothing
-        }
+    for seg in segments.filter(|s| !s.is_empty()).take(MAX_PATTERNS) {
+        matched |= pattern_matches(first, seg)?;
     }
 
     matched.then_some(wayhouse_sniffer_abi::Hint {
@@ -103,46 +96,39 @@ fn pattern_matches(first: &[u8], seg: &str) -> Option<bool> {
     let (offset, spec) = match seg.strip_prefix('@') {
         Some(rest) => {
             let (digits, spec) = rest.split_once(' ')?;
-            let offset: usize = digits.parse().ok()?;
-            if offset > MAX_OFFSET {
-                return Some(false);
-            }
-            (offset, spec.trim_start())
+            (digits.parse().ok()?, spec.trim_start())
         }
         None => (0, seg),
     };
-    // Offset past the peeked bytes: a clean miss, not a malformed pattern.
-    let Some(hay) = first.get(offset..) else {
-        return Some(false);
-    };
+    // An offset past the cap or past the peeked bytes is a clean miss, not a malformed
+    // pattern.
+    let hay = (offset <= MAX_OFFSET)
+        .then(|| first.get(offset..))
+        .flatten();
 
     if let Some(hex) = spec.strip_prefix("hex:") {
-        hex_is_prefix(hay, hex)
+        let hex = hex.as_bytes();
+        if !hex.len().is_multiple_of(2) || !hex.iter().all(u8::is_ascii_hexdigit) {
+            return None;
+        }
+        Some(hay.is_some_and(|h| hex_is_prefix(h, hex)))
     } else {
-        spec.strip_prefix("ascii:")
-            .map(|text| hay.starts_with(text.as_bytes()))
+        let text = spec.strip_prefix("ascii:")?.as_bytes();
+        Some(hay.is_some_and(|h| h.starts_with(text)))
     }
 }
 
-/// Whether the bytes encoded by the hex string `hex` are a prefix of `hay`,
-/// without allocating. `None` if `hex` is not valid (odd length / non-hex).
-fn hex_is_prefix(hay: &[u8], hex: &str) -> Option<bool> {
-    let hex = hex.as_bytes();
-    if !hex.len().is_multiple_of(2) {
-        return None;
-    }
-    let want = hex.len() / 2;
-    for i in 0..want {
-        let hi = (hex[2 * i] as char).to_digit(16)?;
-        let lo = (hex[2 * i + 1] as char).to_digit(16)?;
-        let byte = (hi * 16 + lo) as u8;
-        match hay.get(i) {
-            Some(&b) if b == byte => {}
-            Some(_) => return Some(false),
-            None => return Some(false), // hay shorter than the pattern
-        }
-    }
-    Some(true)
+/// Whether the bytes encoded by `hex` (an even number of hex digits) are a prefix of `hay`,
+/// without allocating.
+fn hex_is_prefix(hay: &[u8], hex: &[u8]) -> bool {
+    let digit = |c: u8| (c as char).to_digit(16).unwrap_or(0) as u8;
+    hay.len() >= hex.len() / 2
+        && hex
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .zip(hay)
+            .all(|(&[hi, lo], &b)| digit(hi) * 16 + digit(lo) == b)
 }
 
 /// # Safety
@@ -232,5 +218,26 @@ mod tests {
     fn offset_past_the_cap_or_the_buffer_is_a_clean_miss() {
         assert!(recognise(b"short", b"@9 hex:00").is_none()); // past the buffer
         assert!(recognise(&[0u8; 1000], b"@600 hex:00").is_none()); // past MAX_OFFSET
+    }
+
+    #[test]
+    fn a_malformed_segment_anywhere_means_no_input_matches() {
+        // After the pattern that matches, after an empty segment, and in hex digits a
+        // shorter or different input never reaches.
+        for cfg in [
+            &b"ascii:GET|nonsense"[..],
+            b"ascii:GET||nonsense",
+            b"ascii:GET|hex:00zz",
+            b"ascii:GET|hex:000",
+        ] {
+            assert!(recognise(b"GET /", cfg).is_none(), "{cfg:?}");
+        }
+    }
+
+    #[test]
+    fn an_empty_segment_does_not_hide_the_patterns_after_it() {
+        assert!(recognise(b"POST /", b"ascii:GET||ascii:POST").is_some());
+        assert!(recognise(b"GET /", b"ascii:GET|").is_some());
+        assert!(recognise(b"GET /", b"key:http||ascii:GET").is_some());
     }
 }
