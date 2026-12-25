@@ -124,9 +124,11 @@ fn hex_is_prefix(hay: &[u8], hex: &[u8]) -> bool {
     let digit = |c: u8| (c as char).to_digit(16).unwrap_or(0) as u8;
     hay.len() >= hex.len() / 2
         && hex
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .zip(hay)
-            .all(|(pair, &b)| digit(pair[0]) * 16 + digit(pair[1]) == b)
+            .all(|(&[hi, lo], &b)| digit(hi) * 16 + digit(lo) == b)
 }
 
 /// # Safety
